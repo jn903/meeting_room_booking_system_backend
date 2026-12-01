@@ -7,6 +7,7 @@ import { UsersModule } from './users/users.module.js';
 import { User } from './users/entities/user.entity.js';
 import { Role } from './users/entities/role.entity.js';
 import { Permission } from './users/entities/permission.entity.js';
+import { MeetingRoom } from './meeting-room/entities/meeting-room.entity.js';
 import { RedisModule } from './redis/redis.module.js';
 import { EmailModule } from './email/email.module.js';
 import { ConfigModule } from '@nestjs/config';
@@ -14,6 +15,7 @@ import { ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { LoginGuard } from './login.guard.js';
 import { PermissionGuard } from './permission.guard.js';
+import { MeetingRoomModule } from './meeting-room/meeting-room.module.js';
 
 
 @Module({
@@ -34,7 +36,7 @@ import { PermissionGuard } from './permission.guard.js';
           synchronize: true,
           logging: true,
           entities: [
-            User, Role, Permission
+            User, Role, Permission, MeetingRoom
           ],
           poolSize: 10,
           connectorPackage: 'mysql2',
@@ -57,10 +59,10 @@ import { PermissionGuard } from './permission.guard.js';
       },
       inject: [ConfigService]
     }),
-
     UsersModule,
     RedisModule,
-    EmailModule
+    EmailModule,
+    MeetingRoomModule
   ],
   controllers: [AppController],
   providers: [
