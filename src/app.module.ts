@@ -16,7 +16,8 @@ import { APP_GUARD } from '@nestjs/core';
 import { LoginGuard } from './login.guard.js';
 import { PermissionGuard } from './permission.guard.js';
 import { MeetingRoomModule } from './meeting-room/meeting-room.module.js';
-
+import { BookingModule } from './booking/booking.module.js';
+import { Booking } from './booking/entities/booking.entity.js';
 
 @Module({
   imports: [
@@ -36,7 +37,7 @@ import { MeetingRoomModule } from './meeting-room/meeting-room.module.js';
           synchronize: true,
           logging: true,
           entities: [
-            User, Role, Permission, MeetingRoom
+            User, Role, Permission, MeetingRoom, Booking
           ],
           poolSize: 10,
           connectorPackage: 'mysql2',
@@ -62,7 +63,8 @@ import { MeetingRoomModule } from './meeting-room/meeting-room.module.js';
     UsersModule,
     RedisModule,
     EmailModule,
-    MeetingRoomModule
+    MeetingRoomModule,
+    BookingModule
   ],
   controllers: [AppController],
   providers: [
