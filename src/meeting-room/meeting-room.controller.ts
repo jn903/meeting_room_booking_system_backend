@@ -10,8 +10,10 @@ import { CreateMeetingRoomDto } from "./dto/create-meeting-room.dto.js";
 import { UpdateMeetingRoomDto } from "./dto/update-meeting-room.dto.js";
 import { Repository, } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
+import { RequireLogin } from '../custom.decorator.js';
 
 @Controller('meeting-room')
+@RequireLogin()
 export class MeetingRoomController {
   constructor(
     private readonly meetingRoomService: MeetingRoomService,
@@ -23,8 +25,16 @@ export class MeetingRoomController {
   async list(
     @Query('pageNo', new DefaultValuePipe(1), generateParseIntPipe('pageNo')) pageNo: number,
     @Query('pageSize', new DefaultValuePipe(2), generateParseIntPipe('pageSize')) pageSize: number,
+    @Query('name') name?: string,
+    @Query('capacity', new DefaultValuePipe(0), generateParseIntPipe('capacity')) capacity?: number,
+    @Query('equipment') equipment?: string,
+    @Query('location') location?: string,
   ) {
-    return await this.meetingRoomService.find(pageNo, pageSize);
+    console.log('pageNo', pageNo, 'pageSize', pageSize, 'name', 
+      name, 'capacity', capacity, 'equipment', equipment, 'location', location
+    );
+
+    return await this.meetingRoomService.find(pageNo, pageSize, name, capacity, equipment, location);
   }
 
   @Post('create')

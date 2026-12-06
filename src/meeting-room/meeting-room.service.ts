@@ -32,21 +32,54 @@ export class MeetingRoomService {
     this.repository.save([room1, room2, room3])
   }
 
-  async find(pageNo: number, pageSize: number) {
+  async find(
+    pageNo: number,
+    pageSize: number,
+    name?: string,
+    capacity?: number,
+    equipment?: string,
+    location?: string
+  ) {
     if (pageNo < 1) {
       throw new BadRequestException('页码最小为 1');
     }
     const skipCount = (pageNo - 1) * pageSize;
 
-    const [meetingRooms, totalCount] = await this.repository.findAndCount({
-      skip: skipCount,
-      take: pageSize
-    });
+    const queryBuilder = this.repository
+      .createQueryBuilder('meetingRoom')
+      .orderBy('meetingRoom.id', 'DESC') // 建议加稳定排序，否则分页结果可能乱序
+      .skip(skipCount)
+      .take(pageSize);
 
-    return {
-      meetingRooms,
-      totalCount
+    // 名称模糊查询
+    if (name) {
+      queryBuilder.andWhere('meetingRoom.name LIKE :name', {
+        name: `%${name}%`,
+      });
     }
+
+    // 容量：最小容量筛选（前端传 0 / 不传 则不筛选）
+    if (capacity) {
+      queryBuilder.andWhere('meetingRoom.capacity >= :capacity', { capacity });
+    }
+
+    // 设备模糊查询
+    if (equipment) {
+      queryBuilder.andWhere('meetingRoom.equipment LIKE :equipment', {
+        equipment: `%${equipment}%`,
+      });
+    }
+
+    // 位置模糊查询
+    if (location) {
+      queryBuilder.andWhere('meetingRoom.location LIKE :location', {
+        location: `%${location}%`,
+      });
+    }
+
+    const [meetingRooms, totalCount] = await queryBuilder.getManyAndCount();
+
+    return { meetingRooms, totalCount };
   }
 
   async create(meetingRoomDto: CreateMeetingRoomDto) {
