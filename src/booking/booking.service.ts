@@ -128,6 +128,14 @@ export class BookingService {
   }
 
   async apply(id: number) {
+    // 校验 id 是否存在
+    let res = await this.entityManager.findOneBy(Booking, {
+      id
+    });
+    if (!res) {
+      throw new BadRequestException(`未找到id为${id}的预定记录`);
+    }
+
     await this.entityManager.update(Booking, {
       id
     }, {
@@ -137,6 +145,13 @@ export class BookingService {
   }
 
   async reject(id: number) {
+    // 校验 id 是否存在
+    let res = await this.entityManager.findOneBy(Booking, {
+      id
+    });
+    if (!res) {
+      throw new BadRequestException(`未找到id为${id}的预定记录`);
+    }
     await this.entityManager.update(Booking, {
       id
     }, {
@@ -146,6 +161,13 @@ export class BookingService {
   }
 
   async unbind(id: number) {
+    // 校验 id 是否存在
+    let res = await this.entityManager.findOneBy(Booking, {
+      id
+    });
+    if (!res) {
+      throw new BadRequestException(`未找到id为${id}的预定记录`);
+    }
     await this.entityManager.update(Booking, {
       id
     }, {
@@ -155,6 +177,13 @@ export class BookingService {
   }
 
   async urge(id: number) {
+    // 校验 id 是否存在
+    let res = await this.entityManager.findOneBy(Booking, {
+      id
+    });
+    if (!res) {
+      throw new BadRequestException(`未找到id为${id}的预定记录`);
+    }
     const flag = await this.redisService.get('urge_' + id);
 
     if (flag) {
