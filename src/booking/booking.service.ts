@@ -25,12 +25,10 @@ export class BookingService {
     username: string,
     meetingRoomName: string,
     meetingRoomPosition: string,
-    bookingTimeRangeStart: number,
-    bookingTimeRangeEnd: number) {
+    bookingTimeRangeStart?: number,
+    bookingTimeRangeEnd?: number) {
     const skipCount = (pageNo - 1) * pageSize;
-
     const condition: Record<string, any> = {};
-
     // 参数校验
     if (username) {
       condition.user = {

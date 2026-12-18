@@ -1,6 +1,6 @@
 import {
   Controller, Get, Post, Body, Patch, Param, Delete,
-  Query, DefaultValuePipe,
+  Query, DefaultValuePipe, ParseIntPipe
 } from '@nestjs/common';
 import { BookingService, } from './booking.service.js';
 import { generateParseIntPipe } from '../utils/index.js';
@@ -78,8 +78,8 @@ export class BookingController {
     @Query('username') username: string,
     @Query('meetingRoomName') meetingRoomName: string,
     @Query('meetingRoomPosition') meetingRoomPosition: string,
-    @Query('bookingTimeRangeStart') bookingTimeRangeStart: number,
-    @Query('bookingTimeRangeEnd') bookingTimeRangeEnd: number,
+    @Query('bookingTimeRangeStart', new ParseIntPipe({ optional: true })) bookingTimeRangeStart?: number,
+    @Query('bookingTimeRangeEnd', new ParseIntPipe({ optional: true })) bookingTimeRangeEnd?: number,
   ) {
     return this.bookingService.find(pageNo, pageSize, username, meetingRoomName, meetingRoomPosition, bookingTimeRangeStart, bookingTimeRangeEnd);
   }
