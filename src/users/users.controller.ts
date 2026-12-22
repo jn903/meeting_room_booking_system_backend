@@ -109,7 +109,7 @@ export class UsersController {
 
   // 刷新token
   @Get('refresh')
-  async refresh(@Query('refreshToken') refreshToken: string) {
+  async refresh(@Query('refresh_token') refreshToken: string) {
     return await this.usersService.handleRefreshToken(refreshToken, false);
   }
 
